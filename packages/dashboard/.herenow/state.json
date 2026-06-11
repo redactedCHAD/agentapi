@@ -1,0 +1,10 @@
+{
+  "publishes": {
+    "glacial-mill-fsp2": {
+      "siteUrl": "https://glacial-mill-fsp2.here.now/"
+    },
+    "astral-canopy-cw4z": {
+      "siteUrl": "https://astral-canopy-cw4z.here.now/"
+    }
+  }
+}
