@@ -1,0 +1,1 @@
+{"root":["./src/cli.ts","./src/config.ts","./src/connector.ts","./src/executor.ts","./src/global.d.ts","./src/index.ts","./src/logger.ts","./src/protocol.ts","./src/qbxml.ts","./src/service.ts","./src/updater.ts","./src/ws-client.ts"],"errors":true,"version":"5.9.3"}

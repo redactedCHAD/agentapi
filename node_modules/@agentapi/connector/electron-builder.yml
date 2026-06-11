@@ -1,0 +1,43 @@
+{
+  "appId": "com.agentapi.qbd-connector",
+  "productName": "AgentAPI QuickBooks Connector",
+  "copyright": "Copyright 2026 AgentAPI",
+  "directories": {
+    "output": "dist",
+    "buildResources": "assets"
+  },
+  "files": [
+    "dist/**/*",
+    "!dist/**/*.map"
+  ],
+  "win": {
+    "target": [
+      "nsis",
+      "portable"
+    ],
+    "icon": "assets/icon.ico",
+    "publisherName": "AgentAPI",
+    "verifyUpdateCodeSignature": false,
+    "requestedExecutionLevel": "requireAdministrator"
+  },
+  "nsis": {
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true,
+    "perMachine": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "AgentAPI QBD Connector",
+    "installerIcon": "assets/icon.ico",
+    "uninstallerIcon": "assets/icon.ico",
+    "license": "LICENSE",
+    "runAfterFinish": true,
+    "menuCategory": true,
+    "include": "assets/nsis-installer.nsh"
+  },
+  "portable": {
+    "artifactName": "AgentAPI-QBD-Connector-${version}-portable.${ext}"
+  },
+  "extraMetadata": {
+    "main": "dist/index.js"
+  }
+}
