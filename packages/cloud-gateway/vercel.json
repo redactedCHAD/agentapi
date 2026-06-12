@@ -1,14 +1,15 @@
 {
   "version": 2,
-  "builds": [
-    { "src": "api/**/*.ts", "use": "@vercel/node" }
-  ],
+  "framework": null,
+  "functions": {
+    "api/**/*.ts": {
+      "runtime": "nodejs18.x",
+      "memory": 1024,
+      "maxDuration": 30
+    }
+  },
   "routes": [
-    { "src": "/api/v1/customers", "dest": "api/customers.ts" },
-    { "src": "/api/v1/customers/(.*)", "dest": "api/customers.ts" },
-    { "src": "/api/v1/invoices", "dest": "api/invoices.ts" },
-    { "src": "/api/v1/invoices/(.*)", "dest": "api/invoices.ts" },
-    { "src": "/api/v1/health", "dest": "api/health.ts" },
+    { "src": "/api/v1/(.*)", "dest": "api/$1" },
     { "src": "/api/(.*)", "dest": "api/$1" }
   ]
 }
