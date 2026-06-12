@@ -8,8 +8,7 @@
     "skipLibCheck": true,
     "moduleResolution": "node",
     "resolveJsonModule": true,
-    "outDir": "./dist",
-    "rootDir": "./src",
+    "outDir": "./.vercel/output/functions",
     "declaration": true
   },
   "include": ["src/**/*", "api/**/*"],

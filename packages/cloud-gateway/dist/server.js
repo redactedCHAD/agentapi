@@ -320,4 +320,3 @@ server.listen(PORT, () => {
     console.log(`[gateway] WebSocket endpoint: ws://localhost:${PORT}/ws`);
     console.log(`[gateway] Test API key: ak_test_demo123 (customer: cust_demo)`);
 });
-//# sourceMappingURL=server.js.map

@@ -1,4 +1,3 @@
-// packages/cloud-gateway/api/customers.ts
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { z } from 'zod';
 
@@ -27,20 +26,14 @@ const querySchema = z.object({
 });
 
 // ── Auth ──
-function authenticate(req: VercelRequest): { customerId: string; tier: string; ok: true } | { ok: false; error: string } {
+function authenticate(req: VercelRequest): { customerId: string; tier: string } | null {
   const auth = req.headers.authorization;
-  if (!auth?.startsWith('Bearer ')) {
-    return { ok: false, error: 'Missing Authorization header. Use: Bearer <api_key>' };
-  }
+  if (!auth?.startsWith('Bearer ')) return null;
   const key = auth.slice(7);
-  // In production, validate against database
-  // For now, accept the test key
   if (key.startsWith('ak_test_') || key.startsWith('ak_live_')) {
-    // Extract customer ID from key (simplified)
-    const customerId = key.replace(/^ak_(test|live)_/, 'cust_');
-    return { customerId, tier: key.startsWith('ak_live_') ? 'builder' : 'starter', ok: true };
+    return { customerId: key.replace(/^ak_(test|live)_/, 'cust_'), tier: key.startsWith('ak_live_') ? 'builder' : 'starter' };
   }
-  return { ok: false, error: 'Invalid API key' };
+  return null;
 }
 
 // ── GET /api/v1/customers ──
@@ -52,7 +45,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method === 'OPTIONS') { res.status(200).end(); return; }
 
   const auth = authenticate(req);
-  if (!auth.ok) { res.status(401).json({ error: auth.error }); return; }
+  if (!auth) { res.status(401).json({ error: 'Invalid API key' }); return; }
 
   switch (req.method) {
     case 'GET':
